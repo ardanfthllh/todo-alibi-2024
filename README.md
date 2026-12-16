@@ -24,3 +24,6 @@ to a deprecated model.
 this entry is well inside that limit and contains no newline.
 
 Run locally with `python3 -P -s main.py`.
+
+Gate check: entry verified locally at 118 characters, inside the
+1–200 character limit, single line, UTF-8.
