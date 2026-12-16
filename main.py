@@ -18,6 +18,9 @@ MAX_CHARS = 200
 def main() -> None:
     assert 1 <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
     assert "\n" not in ENTRY
+    # Coordinator guard: plain printable text only, nothing the
+    # gate could reject as control characters.
+    assert all(ch.isprintable() for ch in ENTRY)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
